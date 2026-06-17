@@ -1,0 +1,21 @@
+role,skills,description
+Data Scientist,"Python,SQL,Machine Learning,Statistics,Data Visualization",Analyzes complex data to help organizations make better decisions
+Machine Learning Engineer,"Python,TensorFlow,PyTorch,MLOps,Cloud Computing,Docker",Builds and deploys machine learning models at scale
+Cloud Architect,"AWS,Azure,GCP,Cloud Computing,DevOps,Networking,Security",Designs and manages cloud infrastructure solutions
+Full Stack Developer,"JavaScript,React,Node.js,Python,MongoDB,Express,REST APIs",Builds complete web applications from frontend to backend
+Backend Developer,"Java,Python,Spring Boot,Docker,PostgreSQL,Microservices",Creates server-side applications and APIs
+Frontend Developer,"JavaScript,React,HTML,CSS,TypeScript,UX/UI,Vue.js",Creates user interfaces and interactive web experiences
+DevOps Engineer,"Docker,Kubernetes,Jenkins,AWS,CI/CD,Terraform,Linux",Manages deployment pipelines and infrastructure automation
+Mobile Developer,"Kotlin,Swift,React Native,Android,iOS,Firebase",Builds mobile applications for Android and iOS platforms
+Data Analyst,"SQL,Excel,Tableau,Python,Statistics,Power BI",Interprets data to provide actionable business insights
+Security Engineer,"Network Security,Penetration Testing,Python,Bash,Firewalls",Protects systems and networks from cyber threats
+Game Developer,"C++,Unity,Unreal Engine,Python,3D Modeling,Animation",Creates video games and interactive experiences
+Blockchain Developer,"Solidity,JavaScript,Python,Web3,Blockchain,Smart Contracts",Develops decentralized applications and smart contracts
+AI Researcher,"Python,TensorFlow,PyTorch,NLP,Computer Vision,Reinforcement Learning",Advances artificial intelligence through research
+IoT Engineer,"C,Python,Embedded Systems,AWS IoT,Arduino,Networking",Develops connected devices and IoT infrastructure
+DevRel Engineer,"Python,JavaScript,Technical Writing,Public Speaking,Community Management",Builds developer communities and advocates for products
+QA Engineer,"Selenium,Python,Jenkins,Test Automation,Performance Testing,API Testing",Ensures software quality through systematic testing
+Product Manager,"Agile,Scrum,Data Analysis,UX/UI,Leadership,Communication",Guides product development and strategy
+UX/UI Designer,"Figma,Adobe XD,Sketch,Prototyping,User Research,HTML,CSS",Creates user-centered digital experiences
+Solutions Architect,"AWS,Azure,Enterprise Architecture,Integration,Cloud Computing",Designs technical solutions for enterprise clients
+Data Engineer,"Python,SQL,Apache Spark,AWS,ETL,Data Warehousing,Kafka",Builds data pipelines and infrastructure for analytics

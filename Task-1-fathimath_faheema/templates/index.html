@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot - Rule Based AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="header-avatar">🤖</div>
+                <div class="header-info">
+                    <div class="header-title">RuleBot</div>
+                    <div class="header-subtitle">Smart responses powered by predefined rules and logic</div>
+                </div>
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    Online
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Messages -->
+        <div class="chat-box" id="chatBox">
+            <div class="message bot-message">
+                Welcome! I'm your AI assistant.
+                <span class="message-time">Just now</span>
+            </div>
+            <div class="message bot-message">
+                Type 'help' to see what I can do.
+                <span class="message-time">Just now</span>
+            </div>
+            <div class="message bot-message">
+                Type 'bye' or 'exit' to end the conversation.
+                <span class="message-time">Just now</span>
+            </div>
+            
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" id="userInput" placeholder="Type your message..." autofocus>
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+        
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span id="status">● Ready</span>
+            <span id="time"></span>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const status = document.getElementById('status');
+        const timeDisplay = document.getElementById('time');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        function updateTime() {
+            const now = new Date();
+            timeDisplay.textContent = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            
+            const time = new Date();
+            const timeStr = time.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            messageDiv.innerHTML = `${message}<span class="message-time">${timeStr}</span>`;
+            chatBox.insertBefore(messageDiv, typingIndicator);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function showTyping() {
+            typingIndicator.classList.add('active');
+            status.textContent = '● Bot is typing...';
+            status.style.color = 'rgba(99, 102, 241, 0.8)';
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function hideTyping() {
+            typingIndicator.classList.remove('active');
+            status.textContent = '● Ready';
+            status.style.color = 'rgba(255, 255, 255, 0.2)';
+        }
+
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) {
+                status.textContent = '● Please type something!';
+                status.style.color = '#ef4444';
+                setTimeout(hideTyping, 2000);
+                return;
+            }
+
+            addMessage(message, true);
+            userInput.value = '';
+            userInput.focus();
+            
+            showTyping();
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+                hideTyping();
+                
+                addMessage(data.response, false);
+
+                if (data.exit) {
+                    setTimeout(() => {
+                        status.textContent = '● Conversation ended';
+                        status.style.color = 'rgba(255, 255, 255, 0.2)';
+                        userInput.disabled = true;
+                        sendBtn.disabled = true;
+                        userInput.placeholder = 'Conversation ended';
+                    }, 1000);
+                }
+
+            } catch (error) {
+                hideTyping();
+                status.textContent = '● Connection error';
+                status.style.color = '#ef4444';
+                addMessage('Sorry, I encountered an error. Please try again.', false);
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        userInput.addEventListener('input', function() {
+            status.textContent = '● Typing...';
+            status.style.color = 'rgba(255, 255, 255, 0.4)';
+            clearTimeout(this._timeout);
+            this._timeout = setTimeout(hideTyping, 1500);
+        });
+
+        userInput.focus();
+
+        console.log('🤖 ChatBot loaded successfully!');
+    </script>
+</body>
+</html>
